@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>205 Log Analyzer - Cybersecurity</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+<svg class="logo" viewBox="0 0 64 64" aria-label="Log analyzer logo"><rect x="6" y="4" width="38" height="56" rx="4" fill="#0f2e2b" stroke="#2dd4bf" stroke-width="3"/><path d="M14 18h22M14 27h22M14 36h14" stroke="#99f6e4" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="44" r="11" fill="none" stroke="#f59e0b" stroke-width="4"/><path d="M52 52l8 8" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/></svg>
+<div><p class="kicker">Project 205 - Cybersecurity</p><h1>Log Analyzer</h1><p class="sub">Paste Apache or Nginx access logs. Find top IPs, status codes, busy hours and attack patterns - all on your own machine.</p></div>
+</header>
+<main>
+<section class="card">
+<h2>1. Load log data</h2>
+<textarea id="input" rows="10" placeholder='Paste log lines here, for example: 203.0.113.10 - - [13/Dec/2026:10:15:01 +0530] "GET /index.html HTTP/1.1" 200 1234 "-" "Mozilla/5.0"'></textarea>
+<div class="row">
+<button id="analyzeBtn" class="primary">Analyze logs</button>
+<button id="sampleBtn">Generate sample log</button>
+<label class="fileBtn">Upload .log / .txt<input type="file" id="fileInput" accept=".log,.txt,text/plain" hidden></label>
+<button id="clearBtn">Clear</button>
+</div>
+<p id="msg" class="msg" role="status"></p>
+<p class="note">Privacy: analysis runs fully in this page. Nothing is uploaded anywhere. Only analyze logs from systems you own or have permission to inspect.</p>
+</section>
+
+<section class="grid" id="statsGrid" hidden>
+<div class="card stat"><span id="stTotal">0</span><label>Total lines parsed</label></div>
+<div class="card stat"><span id="stIps">0</span><label>Unique IPs</label></div>
+<div class="card stat"><span id="stErrors">0</span><label>4xx + 5xx errors</label></div>
+<div class="card stat danger"><span id="stFlagged">0</span><label>Flagged lines</label></div>
+</section>
+
+<section class="cols" id="detailCols" hidden>
+<div class="card"><h2>Top IP addresses</h2><div id="topIps"></div></div>
+<div class="card"><h2>Status codes</h2><div id="statusCodes"></div></div>
+<div class="card"><h2>Top paths</h2><div id="topPaths"></div></div>
+</section>
+
+<section class="card" id="chartCard" hidden><h2>Requests by hour</h2><div id="chart"></div></section>
+
+<section class="card" id="flagCard" hidden>
+<h2>2. Flagged lines and search</h2>
+<div class="row">
+<input type="search" id="search" placeholder="Search IP, path, status or pattern...">
+<select id="patternFilter"><option value="">All patterns</option><option value="SQL injection">SQL injection</option><option value="XSS attempt">XSS attempt</option><option value="Path traversal">Path traversal</option><option value="404 scan">404 scan</option><option value="Brute-force login">Brute-force login</option></select>
+<button id="exportBtn">Export report (.txt)</button>
+</div>
+<p id="flagSummary" class="note"></p>
+<div class="tableWrap"><table><thead><tr><th>Line</th><th>IP</th><th>Request</th><th>Status</th><th>Pattern</th></tr></thead><tbody id="flagBody"></tbody></table></div>
+</section>
+
+<section class="card"><h2>What the patterns mean</h2>
+<ul class="learn">
+<li><b>SQL injection:</b> input tries to change a database query, for example UNION SELECT or OR 1=1 in a URL.</li>
+<li><b>XSS attempt:</b> script tags or event handlers pushed into a page through a URL or form.</li>
+<li><b>Path traversal:</b> ../ sequences trying to escape the web folder and read system files.</li>
+<li><b>404 scan:</b> one IP hitting many missing paths - often a scanner probing for admin pages.</li>
+<li><b>Brute-force login:</b> many failed login posts from one IP in a short log - password guessing.</li>
+</ul></section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body></html>
